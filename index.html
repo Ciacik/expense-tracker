@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker — Belajar JavaScript</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <h1>Expense Tracker</h1>
+        <button id="theme-toggle" class="btn-theme" type="button" title="Ganti tema">
+          🌙 Mode Gelap
+        </button>
+      </div>
+      <p class="subtitle">Catat pemasukan & pengeluaran harianmu</p>
+    </header>
+
+    <!-- Bagian 1: Ringkasan Saldo -->
+    <section class="balance-card">
+      <span class="balance-label">Saldo Saat Ini</span>
+      <h2 id="balance" class="balance-amount">Rp 0</h2>
+
+      <div class="summary-grid">
+        <div class="summary-item income">
+          <span class="summary-label">Pemasukan</span>
+          <p id="total-income" class="summary-value">Rp 0</p>
+        </div>
+        <div class="summary-item expense">
+          <span class="summary-label">Pengeluaran</span>
+          <p id="total-expense" class="summary-value">Rp 0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 1.5: Batas Budget Pengeluaran -->
+    <section class="card budget-card">
+      <div class="budget-header">
+        <h3 class="section-title">Batas Pengeluaran</h3>
+        <button id="set-budget-btn" class="btn-budget" type="button">
+          Atur Budget
+        </button>
+      </div>
+      <p id="budget-status" class="budget-status">Belum ada batas budget.</p>
+      <div class="progress-track">
+        <div id="budget-progress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Form Tambah Transaksi -->
+    <section class="card">
+      <h3 id="form-title" class="section-title">Tambah Transaksi Baru</h3>
+      <form id="transaction-form" class="transaction-form">
+        <div class="form-group">
+          <label for="description">Keterangan</label>
+          <input type="text" id="description" placeholder="Contoh: Kopi pagi, Gaji bulanan..." autocomplete="off" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Jumlah (Rp)</label>
+            <input type="number" id="amount" placeholder="Contoh: 25000" min="1" />
+          </div>
+
+          <div class="form-group">
+            <label for="type">Tipe</label>
+            <select id="type">
+              <option value="expense">Pengeluaran</option>
+              <option value="income">Pemasukan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Kategori</label>
+          <select id="category">
+            <option value="Makanan">Makanan & Minuman</option>
+            <option value="Transportasi">Transportasi</option>
+            <option value="Belanja">Belanja</option>
+            <option value="Tagihan">Tagihan</option>
+            <option value="Gaji">Gaji / Pemasukan</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn" class="btn-submit">Tambah Transaksi</button>
+          <button type="button" id="cancel-edit-btn" class="btn-cancel hidden">Batal Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Bagian 3: Daftar Riwayat Transaksi -->
+    <section class="card">
+      <div class="history-header">
+        <h3 class="section-title">
+          Riwayat Transaksi <span id="transaction-count">(0)</span>
+        </h3>
+        <div class="history-actions">
+          <button id="export-csv-btn" class="btn-export hidden" type="button">
+            Export CSV
+          </button>
+          <button id="clear-all-btn" class="btn-clear hidden" type="button">
+            Hapus Semua
+          </button>
+        </div>
+      </div>
+
+      <!-- Kotak Pencarian & Urutkan -->
+      <div class="history-controls">
+        <input type="text" id="search-input" placeholder="Cari transaksi..." autocomplete="off" />
+        <select id="sort-select" title="Urutkan transaksi">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="highest">Terbesar</option>
+          <option value="lowest">Terkecil</option>
+        </select>
+      </div>
+
+      <!-- Tombol Filter Transaksi -->
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+        <button class="filter-btn" data-filter="income" type="button">Pemasukan</button>
+        <button class="filter-btn" data-filter="expense" type="button">Pengeluaran</button>
+      </div>
+
+      <!-- Pesan ini muncul kalau belum ada transaksi -->
+      <p id="empty-state" class="empty-state">
+        Belum ada transaksi. Yuk tambahkan transaksi pertamamu!
+      </p>
+
+      <!-- Daftar transaksi akan diisi lewat JavaScript -->
+      <ul id="transaction-list" class="transaction-list"></ul>
+    </section>
+  </div>
+
+  <!-- Menghubungkan file JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>
